@@ -1,3 +1,4 @@
+
 package com.katza.yoavfialkov;
 
 import static android.view.View.INVISIBLE;
@@ -7,6 +8,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -22,14 +25,25 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     Button btnSendMessage;
     Button btnFollow;
     Switch swVisible;
-
     SeekBar seekImage;
+    ImageView ivProfile;
+    ImageView ivIsrael;
+    Button btnNumber;
+
+    EditText etNumber;
+
+
+
+
+    int randomNum;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        randomNum = (int)(Math.random()*100);
 
         tvUserName = findViewById(R.id.tvUserName);
         btnSendMessage = findViewById(R.id.btnSendMessage);
@@ -44,6 +58,29 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         seekImage = findViewById(R.id.seekImage);
         seekImage.setOnSeekBarChangeListener(this);
 
+        ivProfile = findViewById(R.id.ivProfile);
+        ivIsrael = findViewById(R.id.ivIsrael);
+
+        etNumber = findViewById(R.id.etNumber);
+
+        ivProfile.setAlpha(seekImage.getProgress() / 100f);
+        ivIsrael.setAlpha(1f - seekImage.getProgress() / 100f);
+
+        btnNumber = findViewById(R.id.btnNumber);
+        btnNumber.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int userNum = Integer.parseInt(etNumber.getText().toString());
+                if (randomNum == userNum ) {
+                    Toast.makeText(MainActivity.this, "good job , you are right", Toast.LENGTH_SHORT).show();
+                }else if (randomNum > userNum){
+                    Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
+                }else{
+                    Toast.makeText(MainActivity.this, "you are wrong your number is too high", Toast.LENGTH_SHORT).show();
+                }
+
+            }
+        });
     }
 
     @Override
@@ -61,24 +98,23 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
 
-        if (b){
+        if (b) {
             btnSendMessage.setVisibility(VISIBLE);
-            Toast.makeText(this, "false " ,Toast.LENGTH_SHORT);
-
-        }else{
+        } else {
             btnSendMessage.setVisibility(INVISIBLE);
-            Toast.makeText(this, "false " ,Toast.LENGTH_SHORT);
         }
-
     }
 
     @Override
     public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
 
+        ivProfile.setAlpha(i / 100f);
+        ivIsrael.setAlpha(1f - i / 100f);
+
     }
 
     @Override
-    public void onStartTrackingTouch(SeekBar seekBar ) {
+    public void onStartTrackingTouch(SeekBar seekBar) {
 
     }
 
