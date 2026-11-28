@@ -29,12 +29,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     ImageView ivProfile;
     ImageView ivIsrael;
     Button btnNumber;
-
+    Button btnPlayAgain;
     EditText etNumber;
-
-
-
-
     int randomNum;
 
     @Override
@@ -43,7 +39,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        randomNum = (int)(Math.random()*100);
+        randomNum = (int)(Math.random()*100) + 1;
 
         tvUserName = findViewById(R.id.tvUserName);
         btnSendMessage = findViewById(R.id.btnSendMessage);
@@ -63,8 +59,28 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         etNumber = findViewById(R.id.etNumber);
 
+
         ivProfile.setAlpha(seekImage.getProgress() / 100f);
         ivIsrael.setAlpha(1f - seekImage.getProgress() / 100f);
+
+        btnPlayAgain = findViewById(R.id.btnPlayAgain);
+        btnPlayAgain.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                randomNum = (int)(Math.random()*100) + 1;
+                int userNum = Integer.parseInt(etNumber.getText().toString());
+
+                if (randomNum == userNum ) {
+                    Toast.makeText(MainActivity.this, "good job , you are right , it took you ", Toast.LENGTH_SHORT).show();
+                }else if (randomNum > userNum){
+                    Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
+                }else{
+                    Toast.makeText(MainActivity.this, "you are wrong your number is too high", Toast.LENGTH_SHORT).show();
+                }
+
+            }
+        });
+
 
         btnNumber = findViewById(R.id.btnNumber);
         btnNumber.setOnClickListener(new View.OnClickListener() {
@@ -72,7 +88,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             public void onClick(View view) {
                 int userNum = Integer.parseInt(etNumber.getText().toString());
                 if (randomNum == userNum ) {
-                    Toast.makeText(MainActivity.this, "good job , you are right", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "good job , you are right , it took you ", Toast.LENGTH_SHORT).show();
                 }else if (randomNum > userNum){
                     Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
                 }else{
