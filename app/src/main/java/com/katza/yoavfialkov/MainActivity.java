@@ -71,7 +71,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 int userNum = Integer.parseInt(etNumber.getText().toString());
 
                 if (randomNum == userNum ) {
-                    Toast.makeText(MainActivity.this, "good job , you are right , it took you ", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "good job , you are right ", Toast.LENGTH_SHORT).show();
                 }else if (randomNum > userNum){
                     Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
                 }else{
@@ -88,7 +88,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             public void onClick(View view) {
                 int userNum = Integer.parseInt(etNumber.getText().toString());
                 if (randomNum == userNum ) {
-                    Toast.makeText(MainActivity.this, "good job , you are right , it took you ", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "good job , you are right ", Toast.LENGTH_SHORT).show();
                 }else if (randomNum > userNum){
                     Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
                 }else{
