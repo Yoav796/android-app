@@ -1,37 +1,23 @@
-
 package com.katza.yoavfialkov;
-
-import static android.view.View.INVISIBLE;
-import static android.view.View.VISIBLE;
 
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.SeekBar;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener, SeekBar.OnSeekBarChangeListener {
+public class MainActivity extends AppCompatActivity {
 
     TextView tvUserName;
-    Button btnSendMessage;
-    Button btnFollow;
-    Switch swVisible;
-    SeekBar seekImage;
-    ImageView ivProfile;
-    ImageView ivIsrael;
     Button btnNumber;
     Button btnPlayAgain;
     EditText etNumber;
     int randomNum;
+    int counter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,103 +25,48 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        randomNum = (int)(Math.random()*100) + 1;
+        randomNum = (int)(Math.random() * 100) + 1;
+        counter = 0;
 
         tvUserName = findViewById(R.id.tvUserName);
-        btnSendMessage = findViewById(R.id.btnSendMessage);
-        btnFollow = findViewById(R.id.btnFollow);
-
-        btnSendMessage.setOnClickListener(this);
-        btnFollow.setOnClickListener(this);
-
-        swVisible = findViewById(R.id.swVisible);
-        swVisible.setOnCheckedChangeListener(this);
-
-        seekImage = findViewById(R.id.seekImage);
-        seekImage.setOnSeekBarChangeListener(this);
-
-        ivProfile = findViewById(R.id.ivProfile);
-        ivIsrael = findViewById(R.id.ivIsrael);
-
         etNumber = findViewById(R.id.etNumber);
-
-
-        ivProfile.setAlpha(seekImage.getProgress() / 100f);
-        ivIsrael.setAlpha(1f - seekImage.getProgress() / 100f);
-
         btnPlayAgain = findViewById(R.id.btnPlayAgain);
+        btnNumber = findViewById(R.id.btnNumber);
+
         btnPlayAgain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                randomNum = (int)(Math.random()*100) + 1;
-                int userNum = Integer.parseInt(etNumber.getText().toString());
-
-                if (randomNum == userNum ) {
-                    Toast.makeText(MainActivity.this, "good job , you are right ", Toast.LENGTH_SHORT).show();
-                }else if (randomNum > userNum){
-                    Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
-                }else{
-                    Toast.makeText(MainActivity.this, "you are wrong your number is too high", Toast.LENGTH_SHORT).show();
-                }
-
+                randomNum = (int)(Math.random() * 100) + 1;
+                counter = 0;
+                etNumber.setEnabled(true);
+                btnNumber.setEnabled(true);
+                etNumber.setText("");
             }
         });
 
-
-        btnNumber = findViewById(R.id.btnNumber);
         btnNumber.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                int userNum = Integer.parseInt(etNumber.getText().toString());
-                if (randomNum == userNum ) {
-                    Toast.makeText(MainActivity.this, "good job , you are right ", Toast.LENGTH_SHORT).show();
-                }else if (randomNum > userNum){
-                    Toast.makeText(MainActivity.this, "you are wrong your number is too low", Toast.LENGTH_SHORT).show();
-                }else{
-                    Toast.makeText(MainActivity.this, "you are wrong your number is too high", Toast.LENGTH_SHORT).show();
+                String input = etNumber.getText().toString();
+
+                if (input.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "אנא הכנס מספר לבדיקה", Toast.LENGTH_SHORT).show();
+                    return;
                 }
 
+                counter++;
+                int userNum = Integer.parseInt(etNumber.getText().toString());
+
+                if (userNum > randomNum) {
+                    Toast.makeText(MainActivity.this, "המספר גדול מדי", Toast.LENGTH_SHORT).show();
+                } else if (userNum < randomNum) {
+                    Toast.makeText(MainActivity.this, "המספר קטן מדי", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "כל הכבוד הצלחת לנחש ב- " + counter + " ניסיונות", Toast.LENGTH_LONG).show();
+                    etNumber.setEnabled(false);  // נועל את תיבת הקלדת המספר
+                    btnNumber.setEnabled(false); // נועל את כפתור "בדוק ניחוש"
+                }
             }
         });
-    }
-
-    @Override
-    public void onClick(View v) {
-        int viewId = v.getId();
-
-        if (viewId == R.id.btnSendMessage) {
-            Toast.makeText(this, R.string.opening_chat, Toast.LENGTH_SHORT).show();
-        } else if (viewId == R.id.btnFollow) {
-            Toast.makeText(this, R.string.started_following, Toast.LENGTH_SHORT).show();
-            btnFollow.setText(R.string.following);
-        }
-    }
-
-    @Override
-    public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
-
-        if (b) {
-            btnSendMessage.setVisibility(VISIBLE);
-        } else {
-            btnSendMessage.setVisibility(INVISIBLE);
-        }
-    }
-
-    @Override
-    public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
-
-        ivProfile.setAlpha(i / 100f);
-        ivIsrael.setAlpha(1f - i / 100f);
-
-    }
-
-    @Override
-    public void onStartTrackingTouch(SeekBar seekBar) {
-
-    }
-
-    @Override
-    public void onStopTrackingTouch(SeekBar seekBar) {
-
     }
 }

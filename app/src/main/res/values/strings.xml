@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">YoavFialkov</string>
 
-    <string name="user_name">ישראל ישראלי</string>
+    <string name="user_name">נחש את המספר</string>
     <string name="send_message">שלח הודעה</string>
     <string name="follow">עקוב</string>
     <string name="following">במעקב</string>
