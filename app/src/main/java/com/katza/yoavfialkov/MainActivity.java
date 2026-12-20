@@ -26,43 +26,86 @@ public class MainActivity extends AppCompatActivity {
     int counter;
     int userNum;
 
+    Button btnReset;
+
+    EditText minimum;
+
+    EditText maximum;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        randomNum = (int) (Math.random() * 100) + 1;
+        initViews();
+
+        setListeners();
+
+        newGame();
+    }
+
+    private void newGame() {
+
+        String maxStr = maximum.getText().toString().trim();
+        String minStr = minimum.getText().toString().trim();
+
+        if (maxStr.isEmpty() || minStr.isEmpty()) {
+            Toast.makeText(MainActivity.this, "אנא הכנס מינימום ומקסימום", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int maximum2 = Integer.parseInt(maxStr);
+        int minimum2 = Integer.parseInt(minStr);
+        int average = (maximum2 + minimum2) / 2;
+
+        randomNum = (int) (Math.random() * (maximum2 - minimum2 + 1)) + minimum2;
         counter = 0;
 
-        tvUserName = findViewById(R.id.tvUserName);
-        tvFeedback = findViewById(R.id.tvFeedback);
-        etNumber = findViewById(R.id.etNumber);
-        btnPlayAgain = findViewById(R.id.btnPlayAgain);
-        btnNumber = findViewById(R.id.btnNumber);
-        btnMinus10 = findViewById(R.id.btnMinus10);
-        btnPlus10 = findViewById(R.id.btnPlus10);
-        imgTrophy = findViewById(R.id.imageView);
+        etNumber.setEnabled(true);
+        btnNumber.setEnabled(true);
+        btnPlus10.setEnabled(true);
+        btnMinus10.setEnabled(true);
+
+        etNumber.setText(String.valueOf(average));
+
+        tvFeedback.setText("נחש מספר בין המספרים שנתת");
+        tvFeedback.setTextColor(Color.WHITE);
 
         imgTrophy.setVisibility(View.GONE);
+    }
 
-        btnPlayAgain.setOnClickListener(new View.OnClickListener() {
+    private void setListeners() {
+        btnReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                randomNum = (int) (Math.random() * 100) + 1;
-                counter = 0;
-                etNumber.setEnabled(true);
-                btnNumber.setEnabled(true);
-                btnPlus10.setEnabled(true);
-                btnMinus10.setEnabled(true);
-                etNumber.setText("");
+                etNumber.setEnabled(false);
+                btnNumber.setEnabled(false);
+                btnPlus10.setEnabled(false);
+                btnMinus10.setEnabled(false);
                 imgTrophy.setVisibility(View.GONE);
 
-                tvFeedback.setText("נחש מספר בין 1 ל-100");
+                tvFeedback.setText("נחש מספר בין המספרים שנתת");
                 tvFeedback.setTextColor(Color.WHITE);
+
             }
         });
 
+
+
+        //כשלוחצים על שחק שוב
+        btnPlayAgain.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                newGame();
+
+
+            }
+        });
+
+
+        //כשלוחצים על ניחוש
         btnNumber.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -76,7 +119,7 @@ public class MainActivity extends AppCompatActivity {
                 counter++;
                 userNum = Integer.parseInt(input);
 
-                // שונה: קודם בודקים ניצחון (גם בניסיון ה-10), ורק אם טעה בודקים אם נגמרו 10 הניסיונות
+                //במקרה שצריך לסיים את הלולאה
                 if (userNum == randomNum) {
                     tvFeedback.setText("כל הכבוד הצלחת לנחש ב- " + counter + " ניסיונות");
                     tvFeedback.setTextColor(Color.GREEN);
@@ -98,6 +141,7 @@ public class MainActivity extends AppCompatActivity {
                     return;
                 }
 
+                //אם צריך להמשיך את הלולאה
                 int distance = Math.abs(userNum - randomNum);
                 String proximity;
                 if (distance <= 5) {
@@ -119,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // כפתור הוספת 10 (+10)
+        // כפתור הוספת 10
         btnPlus10.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -145,7 +189,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // כפתור הפחתת 10 (-10)
+        // כפתור הפחתת 10
         btnMinus10.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -170,5 +214,25 @@ public class MainActivity extends AppCompatActivity {
                 etNumber.setText(String.valueOf(updated));
             }
         });
+    }
+
+    private void initViews() {
+
+        tvUserName = findViewById(R.id.tvUserName);
+        tvFeedback = findViewById(R.id.tvFeedback);
+        etNumber = findViewById(R.id.etNumber);
+        btnPlayAgain = findViewById(R.id.btnPlayAgain);
+        btnNumber = findViewById(R.id.btnNumber);
+        btnMinus10 = findViewById(R.id.btnMinus10);
+        btnPlus10 = findViewById(R.id.btnPlus10);
+        imgTrophy = findViewById(R.id.imageView);
+
+
+
+        minimum = findViewById(R.id.minimum);
+        maximum = findViewById(R.id.maximum);
+
+        btnReset = findViewById(R.id.btnReset);
+
     }
 }
